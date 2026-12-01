@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e8442a" />
+  <title>快点点 · 快餐店点餐系统</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo">🍔</span>
+      <div>
+        <strong>快点点</strong>
+        <small>快餐店点餐系统</small>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-btn active" data-view="menu">点餐</button>
+      <button class="nav-btn" data-view="orders">我的订单</button>
+      <button class="nav-btn hidden" data-view="admin" id="navAdmin">管理后台</button>
+    </nav>
+
+    <div class="topbar-right">
+      <span class="user-chip" id="userChip">未登录</span>
+      <button class="ghost-btn" id="btnAuth">登录 / 注册</button>
+      <button class="ghost-btn hidden" id="btnLogout">退出</button>
+      <button class="cart-btn" id="btnCart">
+        购物车 <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 点餐 -->
+    <section class="view" id="view-menu">
+      <div class="hero">
+        <div>
+          <h1>今天想吃点什么？</h1>
+          <p>现点现做，堂食外带都支持，下单后 10 分钟内出餐。</p>
+        </div>
+        <div class="hero-tags">
+          <span>🔥 现炸现做</span><span>⏱️ 10 分钟出餐</span><span>🛵 支持外带</span>
+        </div>
+      </div>
+      <div class="filters" id="categoryFilters"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- 我的订单 -->
+    <section class="view hidden" id="view-orders">
+      <div class="section-head">
+        <h2>我的订单</h2>
+        <button class="ghost-btn" id="btnRefreshOrders">刷新</button>
+      </div>
+      <div id="ordersList" class="orders"></div>
+    </section>
+
+    <!-- 管理后台 -->
+    <section class="view hidden" id="view-admin">
+      <div class="section-head">
+        <h2>管理后台</h2>
+        <button class="ghost-btn" id="btnRefreshAdmin">刷新数据</button>
+      </div>
+      <div class="stats" id="adminStats"></div>
+
+      <div class="tabs" id="adminTabs">
+        <button class="tab active" data-tab="orders">订单看板</button>
+        <button class="tab" data-tab="menu">菜品管理</button>
+      </div>
+
+      <div id="adminOrders" class="orders"></div>
+      <div id="adminMenu" class="admin-menu hidden"></div>
+    </section>
+  </main>
+
+  <!-- 购物车抽屉 -->
+  <div class="drawer-mask hidden" id="cartMask"></div>
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <h3>购物车</h3>
+      <button class="icon-btn" id="btnCloseCart">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <label class="field">
+        <span>取餐方式</span>
+        <select id="orderType">
+          <option value="dine_in">堂食</option>
+          <option value="takeaway">外带</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>备注（可选）</span>
+        <input id="orderNote" maxlength="200" placeholder="如：不要辣椒、少冰" />
+      </label>
+      <div class="total-row">
+        <span>合计</span>
+        <strong id="cartTotal">¥0.00</strong>
+      </div>
+      <button class="primary-btn block" id="btnSubmitOrder">提交订单</button>
+    </div>
+  </aside>
+
+  <!-- 登录注册 -->
+  <div class="modal-mask hidden" id="authMask">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="authTitle">登录</h3>
+        <button class="icon-btn" id="btnCloseAuth">✕</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-auth="login">登录</button>
+        <button class="tab" data-auth="register">注册</button>
+      </div>
+      <form id="authForm" class="auth-form">
+        <label class="field">
+          <span>用户名</span>
+          <input id="authUsername" autocomplete="username" placeholder="3-20 位字母/数字/中文" required />
+        </label>
+        <label class="field">
+          <span>密码</span>
+          <input id="authPassword" type="password" autocomplete="current-password" placeholder="至少 6 位" required />
+        </label>
+        <p class="hint" id="authHint">演示账号：admin / admin123（管理员）或 guest / guest123</p>
+        <button class="primary-btn block" type="submit" id="authSubmit">登录</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
