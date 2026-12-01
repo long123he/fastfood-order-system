@@ -6,6 +6,8 @@
 - **后端**：Node.js + Express，RESTful API，JWT 认证
 - **数据库**：SQLite 单文件（零安装、零运维，备份就是复制一个文件）
 
+> 数据库驱动做了自动适配：优先用 `better-sqlite3`（性能最好），如果这个原生模块在你的机器上编译失败，会自动回退到 Node 22+ 内置的 `node:sqlite`，服务照样能跑（启动日志会打印实际使用的驱动）。
+
 ---
 
 ## 一、功能清单
@@ -101,6 +103,12 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```bash
 npm start          # 生产/演示
 npm run dev        # 开发模式，改文件自动重启
+```
+
+也可以在项目根目录用一键脚本（自动检查 Node 版本、装依赖、生成 .env）：
+
+```bash
+./start.sh         # Linux / macOS / Windows Git Bash
 ```
 
 看到下面的输出即成功：
