@@ -57,6 +57,9 @@ fastfood-order-system/
 │   ├── index.html
 │   └── assets/{styles.css, app.js}
 ├── docs/GIT_GUIDE.md           # Git / GitHub 上传图文步骤
+├── start.bat                   # Windows 双击启动
+├── start.sh                    # Linux / macOS / Git Bash 启动
+├── .gitattributes              # 统一换行符（防止脚本在 Linux 出现 ^M）
 ├── .gitignore
 └── README.md
 ```
@@ -100,16 +103,27 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 
 ### 3. 启动
 
+**最简单的方式**：在项目根目录双击 `start.bat`（Windows）—— 自动装依赖、生成配置、启动服务并打开浏览器。
+关闭那个黑色窗口 = 停止服务。
+
+其他方式：
+
 ```bash
+# Windows：双击 start.bat，或在 Git Bash 中
+./start.sh
+
+# Linux / macOS
+./start.sh
+
+# 手动启动（三平台通用）
+cd server
+npm install
 npm start          # 生产/演示
 npm run dev        # 开发模式，改文件自动重启
 ```
 
-也可以在项目根目录用一键脚本（自动检查 Node 版本、装依赖、生成 .env）：
-
-```bash
-./start.sh         # Linux / macOS / Windows Git Bash
-```
+> ⚠️ **不要双击 `start.sh`**：Windows 默认不关联 `.sh` 文件，双击要么用记事本打开、要么窗口一闪而过。
+> Windows 用户请双击 `start.bat`；`start.sh` 是给 Linux / macOS / Git Bash 用的。
 
 看到下面的输出即成功：
 

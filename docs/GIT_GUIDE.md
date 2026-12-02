@@ -119,6 +119,26 @@ git remote add origin https://github.com/<你的用户名>/fastfood-order-system
 git remote -v            # 确认 origin 已指向你的仓库
 ```
 
+#### ⚠️ URL 格式只有这一种，格式错必然 push 失败
+
+GitHub 地址的结构是 `https://github.com/{用户名}/{仓库名}.git`，**用户名是路径的一段，不是域名的一部分**：
+
+| 写法 | 结果 | 说明 |
+| --- | --- | --- |
+| `https://github.com/zhangsan/my-app.git` | ✅ 正确 | |
+| `https://github.com.zhangsan/my-app.git` | ❌ 错误 | 把用户名拼成了子域名，`.com` 后面必须是 `/` |
+| `https://github.com/zhangsan` | ❌ 错误 | 少了仓库名 |
+| `git remote add orign ...` | ❌ 错误 | 名字必须是 `origin`（拼错后 `git push origin` 找不到它） |
+
+**最保险的做法**：在仓库网页点绿色的 **Code** 按钮 → 复制 HTTPS 地址 → 原样粘贴，不要手打。
+
+地址写错了不用删仓库，直接改：
+
+```bash
+git remote set-url origin https://github.com/你的用户名/你的仓库名.git
+git remote -v          # 复核，应输出 origin  +  正确地址（fetch 和 push 各一行）
+```
+
 ### 3.2 选择认证方式
 
 #### 方式一：HTTPS + 个人访问令牌（PAT）
@@ -261,6 +281,67 @@ pm2 restart fastfood
 ---
 
 ## 6. 常见问题排查
+
+### ⚠️ 先看这两条（Windows + 中文路径用户最容易踩）
+
+#### A. `fatal: 'origin' does not appear to be a git repository`
+
+完整报错：
+
+```
+fatal: 'origin' does not appear to be a git repository
+fatal: could not read from remote repository.
+```
+
+三种原因，按顺序排查：
+
+```bash
+git remote -v
+```
+
+1. **远程名字拼错了**。如果输出是 `orgin` / `orign` / `oring` 之类，说明 `git remote add` 时打错了，git 里就没有叫 `origin` 的远程：
+
+```bash
+git remote remove orgin                                     # 删掉拼错的那个（换成你实际的名字）
+git remote add origin https://github.com/用户名/仓库名.git     # 重新添加
+```
+
+2. **根本没添加过远程**（`git remote -v` 无任何输出）：
+
+```bash
+git remote add origin https://github.com/用户名/仓库名.git
+```
+
+3. **URL 格式写错**，例如 `https://github.com.用户名/仓库名.git`（用户名被写成了子域名）。见 3.1 的格式对照表，用 `set-url` 改正。
+
+> 判断技巧：`git push origin main` 报 "does not appear to be a git repository"，说明 git **把 `origin` 当成了一个本地目录路径**去找，即远程名不存在。
+
+#### B. Git Bash 里 `cd` 到中文路径失败
+
+```
+bash: cd: D:workbuddy缓存全栈开发测试fastfood-order-system: No such file or directory
+bash: cd: too many arguments
+```
+
+- **原因 1：反斜杠被吃掉**。bash 中 `\` 是转义符，`cd D:\workbuddy\...` 里每个 `\` 都会消失，路径变成连在一起的 `D:workbuddy...`。
+- **原因 2：行尾 `\` 是续行符**。`cd ...\` 回车后 bash 等待你继续输入，下一行 `git init` 就被当成了 `cd` 的第二个参数 → `too many arguments`。
+
+**正确写法（三选一）**：
+
+```bash
+# ① 推荐：Git Bash 风格，D 盘写作 /d
+cd /d/workbuddy缓存/全栈开发测试/fastfood-order-system
+
+# ② 正斜杠 + 引号
+cd "D:/workbuddy缓存/全栈开发测试/fastfood-order-system"
+
+# ③ 用 Tab 补全，不用手打中文
+cd /d/work          # 按 Tab 键自动补全
+```
+
+记住：**Git Bash 里路径用 `/`，绝不要用 `\`；路径结尾也不要加 `\`**。
+
+---
 
 ### ① `remote: Support for password authentication was removed`
 
