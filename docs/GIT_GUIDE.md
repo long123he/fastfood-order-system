@@ -163,6 +163,10 @@ git config --global credential.helper store      # Linux（明文存于 ~/.git-c
 
 #### 方式二：SSH 密钥（推荐长期使用）
 
+> 💡 **中国大陆网络优先选 SSH**：HTTPS 访问 GitHub 常被干扰，表现为 `curl` 超时、
+> `git push` 报 `fatal: expected flush after ref listing` 或 `Failed to connect to github.com port 443`。
+> 而 SSH 的 22 端口通常可用。遇到上述报错别再反复改 URL，直接换 SSH 即可。
+
 ```bash
 # 1. 生成密钥（邮箱换成你的）
 ssh-keygen -t ed25519 -C "你的邮箱@example.com"
